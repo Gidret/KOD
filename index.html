@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="КОД — центр современной культуры, искусства и творческих практик. Выставки, лекции и мастер-классы в Москве.">
+  <title>КОД — Центр современной культуры</title>
+  <link rel="icon" href="svg/1.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles/main.css">
+  <script src="js/main.bundle.js" defer></script>
+</head>
+<body id="top">
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 32 32"><path d="M4 28 28 4M9 4h19v19"/></symbol>
+    <symbol id="forward" viewBox="0 0 32 32"><path d="M3 16h25M18 6l10 10-10 10"/></symbol>
+    <symbol id="up" viewBox="0 0 32 32"><path d="M16 29V4M6 14 16 4l10 10"/></symbol>
+  </svg>
+
+  <header class="header shell">
+    <a class="header__brand" href="#top" aria-label="КОД — Центр современной культуры, на главную">
+      <span class="header__brand-mark"><img src="media/лого%20(1).svg" alt="" width="2172" height="724"></span>
+      <span class="header__brand-name">Центр<br>современной<br>культуры</span>
+    </a>
+    <nav class="header__primary-nav" aria-label="Основная навигация">
+      <a href="#about">О центре</a>
+      <a href="#events">События</a>
+      <a href="#directions">Направления</a>
+      <a href="#shop">Магазин</a>
+    </nav>
+    <a class="header__ticket" href="#tickets" data-ticket>Купить билет <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </header>
+
+  <main>
+    <section class="hero shell" id="hero" aria-labelledby="hero-title">
+      <div class="hero__art" id="hero-art" data-js-hero-art>
+        <img src="media/web/hero.webp" width="1522" height="1082" alt="Античная скульптура в коллаже с вышивкой, керамикой и архитектурой" fetchpriority="high">
+      </div>
+      <div class="hero__content">
+        <h1 id="hero-title"><span>Культура</span><br>вне времени.</h1>
+        <p>Пространство, объединяющее культурное наследие и современность.</p>
+        <a class="dark-link hero__link" href="#events">Смотреть афишу <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <!-- <div class="hero__indicators" aria-label="Слайды первого экрана">
+        <button type="button" data-hero="0" aria-label="Слайд 1: Культура вне времени" aria-pressed="true">01</button>
+        <button type="button" data-hero="1" aria-label="Слайд 2: Пространство центра" aria-pressed="false">02</button>
+        <button type="button" data-hero="2" aria-label="Слайд 3: Творческие практики" aria-pressed="false">03</button>
+      </div> -->
+      <div class="hero__sign">
+        <img src="svg/1.svg" alt="" width="104" height="104">
+        <span>Выставки /<br>Лекции /<br>Мастер-классы</span>
+      </div>
+    </section>
+
+    <section class="section shell about" id="about" aria-labelledby="about-title">
+      <div class="about__head">
+        <h2 id="about-title">«КОД» — центр <br>современной <br>культуры, искусства <br>и творческих <br>практик.</h2>
+        <div class="about__aside">
+          <img class="flower" src="svg/1.svg" alt="" width="104" height="104">
+          <p>Мы организуем выставки, лекции и мастер-классы, исследуем культурное наследие и создаём пространство для общения художников, исследователей и зрителей.</p>
+          <a class="text-link" href="#space">Познакомиться с центром <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="about__images">
+        <img src="media/web/gallery.webp" alt="Выставка с бордовой текстильной инсталляцией" loading="lazy" decoding="async">
+        <img src="media/web/pottery-detail.webp" alt="Мастер за гончарным кругом" loading="lazy" decoding="async">
+        <img src="media/web/installation.webp" alt="Синие полотна в выставочном зале" loading="lazy" decoding="async">
+      </div>
+    </section>
+
+    <section class="section shell events" id="events" aria-labelledby="events-title" data-js-events>
+      <div class="section-head">
+        <h2 class="section-title events__title" id="events-title">Афиша</h2>
+        <a class="text-link" href="#event-list" data-filter-reset>Все события <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="events__filters" aria-label="Категории афиши">
+        <button type="button" data-filter="all" aria-pressed="true" aria-controls="event-list">Все</button>
+        <button type="button" data-filter="exhibition" aria-pressed="false" aria-controls="event-list">Выставки</button>
+        <button type="button" data-filter="lecture" aria-pressed="false" aria-controls="event-list">Лекции</button>
+        <button type="button" data-filter="workshop" aria-pressed="false" aria-controls="event-list">Мастер-классы</button>
+        <button type="button" data-filter="event" aria-pressed="false" aria-controls="event-list">События</button>
+      </div>
+      <div class="events__grid" id="event-list" tabindex="-1" data-js-events-list>
+        <article class="events__card events__card--featured" data-category="exhibition">
+          <div class="events__picture">
+            <img class="events__photo" src="media/web/ornament-vase.webp" alt="Керамическая ваза с красным орнаментом" loading="lazy" decoding="async">
+            <img class="events__decoration" src="svg/2.svg" alt="" width="128" height="128">
+          </div>
+          <div class="events__copy">
+            <p class="events__meta">Выставка <span>/</span> 12.04 — 30.06</p>
+            <h3><button type="button" data-event="exhibition"><span>Русский<br>орнамент</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></h3>
+          </div>
+        </article>
+        <article class="events__card" data-category="lecture">
+          <div class="events__picture">
+            <img class="events__photo" src="media/web/columns.webp" alt="Классические архитектурные колонны" loading="lazy" decoding="async">
+          </div>
+          <div class="events__copy">
+            <p class="events__meta">Лекция <span>/</span> 21.05 <span>/</span> 19:00</p>
+            <h3><button type="button" data-event="lecture">Искусство и город <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></h3>
+          </div>
+        </article>
+        <article class="events__card" data-category="workshop">
+          <div class="events__picture">
+            <img class="events__photo" src="media/web/pottery.webp" alt="Формовка глиняной чаши" loading="lazy" decoding="async">
+          </div>
+          <div class="events__copy">
+            <p class="events__meta">Мастер-класс <span>/</span> 27.05 <span>/</span> 14:00</p>
+            <h3><button type="button" data-event="workshop">Керамика: от формы к смыслу <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button></h3>
+          </div>
+        </article>
+        <p class="events__empty" role="status" data-js-events-empty hidden>В этой категории пока нет событий.</p>
+      </div>
+      <p class="visually-hidden" id="event-status" role="status" data-js-events-status></p>
+    </section>
+
+    <section class="section shell directions" id="directions" aria-labelledby="directions-title">
+      <div class="section-head directions__head">
+        <h2 class="section-title" id="directions-title">Направления<br>деятельности</h2>
+        <p>Выставки, образовательные программы, творческие проекты и исследования в области культуры и искусства.</p>
+        <a class="text-link" href="#direction-list">Все направления <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="directions__grid" id="direction-list">
+        <a class="directions__card directions__card--exhibition" href="#events" data-filter-link="exhibition">
+          <img src="media/web/exhibition.webp" alt="" loading="lazy" decoding="async">
+          <h3>Выставки</h3>
+          <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <a class="directions__card directions__card--lectures directions__card--split" href="#events" data-filter-link="lecture">
+          <div><h3>Лекции</h3><p>Встречи с экспертами, исследователями и художниками.</p><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></div>
+          <img src="media/web/columns.webp" alt="" loading="lazy" decoding="async">
+        </a>
+        <img class="directions__flower" src="svg/1.svg" alt="" width="104" height="104" loading="lazy">
+        <button class="directions__card directions__card--projects" type="button" data-info="projects">
+          <span class="directions__content"><strong>Творческие<br>проекты</strong><span>Коллаборации, резиденции и междисциплинарные инициативы.</span></span>
+          <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+        </button>
+        <a class="directions__card directions__card--workshops directions__card--split" href="#events" data-filter-link="workshop">
+          <div><h3>Мастер-<br>классы</h3><p>Практические занятия и творческие интенсивы.</p><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></div>
+          <img src="media/web/pottery.webp" alt="" loading="lazy" decoding="async">
+        </a>
+        <button class="directions__card directions__card--research directions__card--split" type="button" data-info="research">
+          <span class="directions__content"><strong>Исследования</strong><span>Работа с культурным наследием и современными практиками.</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+          <img src="media/web/textile.webp" alt="" loading="lazy" decoding="async">
+        </button>
+      </div>
+    </section>
+
+    <section class="section shell space" id="space" aria-labelledby="space-title" data-js-space>
+      <div class="section-head">
+        <h2 class="section-title" id="space-title">Пространство</h2>
+        <a class="text-link" href="#visit">Спланировать визит <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="space__frame"><img id="space-image" src="media/web/gallery-wide.webp" alt="Выставочный зал с бордовыми занавесями и живописью" width="1367" height="491" loading="lazy" decoding="async" data-js-space-image></div>
+      <div class="space__nav" data-js-space-nav>
+        <div class="space__tabs" role="tablist" aria-label="Пространства центра">
+          <button type="button" role="tab" id="space-tab-0" aria-controls="space-panel" aria-selected="true" data-space="0">Выставочный зал</button>
+          <button type="button" role="tab" id="space-tab-1" aria-controls="space-panel" aria-selected="false" tabindex="-1" data-space="1">Лекторий</button>
+          <button type="button" role="tab" id="space-tab-2" aria-controls="space-panel" aria-selected="false" tabindex="-1" data-space="2">Мастерская</button>
+          <button type="button" role="tab" id="space-tab-3" aria-controls="space-panel" aria-selected="false" tabindex="-1" data-space="3">Общественное пространство</button>
+        </div>
+        <div class="space__controls">
+          <p class="space__count" aria-live="polite"><span id="space-count" data-js-space-count>01</span> / 04</p>
+          <div>
+            <button type="button" data-space-step="-1" aria-label="Предыдущее пространство"><svg class="icon space__arrow--previous" aria-hidden="true"><use href="#forward"/></svg></button>
+            <button type="button" data-space-step="1" aria-label="Следующее пространство"><svg class="icon" aria-hidden="true"><use href="#forward"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="space__detail" id="space-panel" role="tabpanel" aria-labelledby="space-tab-0" tabindex="0" data-js-space-panel>
+        <h3 id="space-name" data-js-space-name>Выставочный зал</h3>
+        <p id="space-description" data-js-space-description>Пространство для выставок, художественных инсталляций и междисциплинарных проектов.</p>
+        <dl class="space__stats" id="space-stats" data-js-space-stats>
+          <div><dt>площадь зала</dt><dd>600 м²</dd></div>
+          <div><dt>высота потолков</dt><dd>5,5 м</dd></div>
+          <div><dt>посетителей</dt><dd>до 300</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section shell shop" id="shop" aria-labelledby="shop-title">
+      <div class="shop__head">
+        <h2 class="section-title" id="shop-title">Магазин</h2>
+        <p><strong>Коллекция «Культурный код»</strong>Предметы, вдохновлённые искусством<br class="shop__wide-break"> и культурным наследием.</p>
+      </div>
+      <div class="shop__grid" id="collection">
+        <div class="shop__left">
+          <a class="dark-link shop__link" href="#collection" data-info="collection">Вся коллекция <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <img class="shop__portrait" src="media/web/tote-portrait.webp" alt="Шопер «КОД» в городской среде" loading="lazy" decoding="async">
+        </div>
+        <figure class="shop__tote"><img src="media/web/tote.webp" alt="Кремовый шопер с бордово-синим орнаментом" loading="lazy" decoding="async"><figcaption>Шопер</figcaption></figure>
+        <figure class="shop__scarf"><img src="media/web/scarf.webp" alt="Платок с геометрическим узором" loading="lazy" decoding="async"><figcaption>Платок</figcaption></figure>
+        <figure class="shop__notebook"><img src="media/web/notebook.webp" alt="Синий блокнот на спирали" loading="lazy" decoding="async"><figcaption>Блокнот</figcaption></figure>
+        <figure class="shop__pins"><img src="media/web/pins.webp" alt="Четыре фирменных значка центра" loading="lazy" decoding="async"><figcaption>Значки</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section shell visit" id="visit" aria-labelledby="visit-title">
+      <div class="section-head">
+        <h2 class="section-title" id="visit-title">Спланируйте визит</h2>
+        <a class="text-link" href="#visit-map">Как добраться <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="visit__grid">
+        <div class="visit__info">
+          <div class="visit__hours">
+            <h3>Режим работы</h3>
+            <p class="visit__time">10:00 – 21:00</p>
+            <p>Ежедневно</p>
+          </div>
+          <div class="visit__address">
+            <h3>Адрес</h3>
+            <address><strong>Центр современной культуры «КОД»</strong><br>г. Москва, ул. Ильинка, 13</address>
+          </div>
+          <details><summary>Правила посещения</summary><p>Перед визитом проверьте время выбранного события в афише. Условия съёмки и посещения отдельных выставок можно уточнить у команды центра.</p></details>
+          <details><summary>Доступная среда</summary><p>Чтобы уточнить доступность входа и залов или договориться о помощи, свяжитесь с командой центра по телефону или электронной почте.</p></details>
+          <a class="visit__ticket" id="tickets" href="mailto:hello@kod-culture.ru" data-ticket>Купить билет <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div class="visit__media">
+          <img class="visit__building" src="media/web/entrance.webp" alt="Вход в центр современной культуры «КОД»" loading="lazy" decoding="async">
+          <a class="visit__map" id="visit-map" href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D1%83%D0%BB.%20%D0%98%D0%BB%D1%8C%D0%B8%D0%BD%D0%BA%D0%B0%2C%2013" aria-label="Открыть адрес Москва, улица Ильинка, 13 на Яндекс Картах">
+            <img src="svg/map.svg" alt="" loading="lazy" width="900" height="320">
+            <span class="visit__map-marker" aria-hidden="true"><svg viewBox="0 0 60 80"><path d="M30 0a30 30 0 0 0-30 30c0 16 18 33 30 50 12-17 30-34 30-50A30 30 0 0 0 30 0Z"/><circle cx="30" cy="29" r="12"/></svg></span>
+            <span class="visit__map-label"><strong>КОД</strong><span>ул. Ильинка, 13</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" aria-label="Информация о центре">
+    <div class="shell">
+      <div class="footer__brand">
+        <svg width="2172" height="724" viewBox="0 0 2172 724" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M252 642V97H395V311L599 97H791L535 348.5L833 642H618L395 411V642H252Z" fill="#F4EFE5"/>
+    <path d="M747 272.001L923.5 97.001L1165 97L1341.5 272.002V456.001L1165 642.001H923.5L747 463.001V272.001ZM1044 519C1126.84 519 1194 451.843 1194 369C1194 286.157 1126.84 219 1044 219C961.157 219 894 286.157 894 369C894 451.843 961.157 519 1044 519Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F4EFE5"/>
+    <path d="M1297 535V642H1950V524H1861V97H1588V223H1721V524.155H1469L1588 397.174V223L1424 398V524H1306.5L1297 535Z" fill="#F4EFE5"/>
+    </svg>
+
+        <strong>центр<br>современной<br>культуры</strong></div>
+      <div class="footer__grid">
+        <nav aria-label="Навигация в подвале">
+          <a href="#about">О центре</a><a href="#events">Афиша</a><a href="#directions">Направления</a><a href="#space">Пространство</a><a href="#shop">Магазин</a><a href="#visit">Посетителям</a>
+        </nav>
+        <address>
+          <a href="mailto:hello@kod-culture.ru">hello@kod-culture.ru</a><a href="tel:+74951234567">+7 (495) 123-45-67</a><a href="#visit-map">Москва, ул. Ильинка, 13</a>
+        </address>
+        <div>
+          <button type="button" data-info="telegram">Telegram</button><button type="button" data-info="vk">VK</button><a href="mailto:hello@kod-culture.ru">Email</a><a href="mailto:hello@kod-culture.ru?subject=%D0%A1%D0%BE%D1%82%D1%80%D1%83%D0%B4%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%BE">Сотрудничество</a>
+        </div>
+        <div>
+          <button type="button" data-info="identity">Визуальная<br>идентичность <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button type="button" data-info="team">Команда проекта</button><a href="#about">О проекте</a>
+        </div>
+      </div>
+      <div class="footer__bottom"><p>© КОД — Центр современной культуры</p><a href="#top">Наверх <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a></div>
+    </div>
+  </footer>
+
+  <dialog class="info-dialog" id="info-dialog" aria-labelledby="dialog-title" data-js-info-dialog>
+    <button class="info-dialog__close" type="button" aria-label="Закрыть" data-js-dialog-close autofocus></button>
+    <h2 id="dialog-title" data-js-dialog-title></h2>
+    <p id="dialog-copy" data-js-dialog-copy></p>
+    <a class="text-link" id="dialog-contact" href="mailto:hello@kod-culture.ru" data-js-dialog-contact>Написать в центр <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </dialog>
+</body>
+</html>

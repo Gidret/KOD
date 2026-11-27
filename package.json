@@ -1,0 +1,19 @@
+{
+  "name": "kod-culture",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "pnpm build:css && pnpm build:js",
+    "build:css": "sass --no-source-map styles/main.scss styles/main.css",
+    "build:js": "esbuild js/main.js --bundle --format=iife --outfile=js/main.bundle.js",
+    "watch:css": "sass --watch --no-source-map styles/main.scss:styles/main.css"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "sass": "1.108.1"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "@parcel/watcher@2.6.0": true
+  }
+}

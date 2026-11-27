@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" role="img">
+  <title>Стилизованная схема кварталов</title>
+  <rect width="900" height="320" fill="#dfd1c2"/>
+  <g fill="#c9baab" transform="translate(435 155) rotate(-31) translate(-435 -155)">
+    <path d="M-90-120H85v94H-90zm198 0h90v46h26v44H108zm143 0h150v94H251zm177 0h157v88H428zm196 0h236v101H624zM-90 4H13v99H-90zm124 6h85v59H92v32H34zm110 0h72v97h-73zm98 0h144v46h-32v53H242zm169 0h169v93H410zm199 0h89v94h-89zm118 0h154v94h-49V63H727zM-90 141H64v79H-90zm185 0h102v33h-31v53H95zm133 0h119v24h-42v23h62v41H228zm171 0h52v26h22v-26h109v87H398zm212 0h140v83H610zm169 0h169v89H779zM-90 266H92v86H-90zm213 0h77v36h54v57H123zm162 0h145v98H285zm176 0h141v92H461zm170 0h89v52h-31v39h-58zm116 0h196v100H747zM-90 393H76v84H-90zm194 0h146v84H104zm174 0h91v91h-91zm122 0h188v91H400zm218 0h153v91H618zm187 0h150v91H805z"/>
+    <path fill="#f4eae0" d="M-100 115h1060v16H-100zm0 122h1060v16H-100zm0 135h1060v15H-100zM-100-24h1060v17H-100z"/>
+  </g>
+  <path d="M500 399 851-80" fill="none" stroke="#f4eae0" stroke-width="17"/>
+  <path d="M-30 311 154 320 375 353" fill="none" stroke="#eee2d5" stroke-width="12"/>
+</svg>

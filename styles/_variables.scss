@@ -1,0 +1,29 @@
+@use 'helpers';
+
+:root {
+    --paper: #F4EFE5;
+    // --hero-paper: #F4EFE5;
+    --ink: #11100e;
+    --burgundy: #7A1E26;
+    --wine: #69151d;
+    --blue: #1E3FAF;
+    --sand: #f0e3d4;
+    --line: #aa9a89;
+    --cream: #F4EFE5;
+    --heading: Manrope, sans-serif;
+    --body: "Golos Text", sans-serif;
+    --gutter: clamp(20px, 3.75vw, 76px);
+    --header-height: clamp(78px, 6.5vw, 125px);
+}
+
+@include helpers.mobile {
+    :root {
+        --header-height: 68px;
+    }
+}
+
+@include helpers.mobile-small {
+    :root {
+        --gutter: 16px;
+    }
+}

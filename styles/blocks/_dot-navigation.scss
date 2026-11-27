@@ -1,0 +1,113 @@
+/* ───────────────────────────────────────────────
+   Dot / Line Navigation — vertical scroll indicator
+   Horizontal bars aligned right, active stretches left
+   ─────────────────────────────────────────────── */
+
+.dot-nav {
+  position: fixed;
+  right: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;          /* bars grow to the left */
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.dot-nav__item {
+  display: block;
+}
+
+/* Button wrapper — enlarged invisible hit-area */
+.dot-nav__link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  border: none;
+  background: none;
+  padding: 8px 0;                /* vertical hit-area */
+  padding-left: 18px;            /* horizontal hit-area */
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &::after {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 3.5px;
+    border-radius: 999px;
+    background: var(--line, #aa9a89);
+    opacity: 0.45;
+    transition: width 0.3s ease,
+                background-color 0.3s ease,
+                opacity 0.3s ease;
+  }
+
+  /* Hover — slightly brighter */
+  &:hover::after {
+    opacity: 0.7;
+  }
+
+  /* Active state — bar stretches left & gets darker */
+  &.is-active::after {
+    width: 38px;
+    background: var(--ink, #11100e);
+    opacity: 1;
+  }
+}
+
+/* Focus-visible ring on the pseudo-element host */
+.dot-nav__link:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* ── Dark-background override ── */
+.dot-nav--light .dot-nav__link {
+  &::after {
+    background: var(--cream, #F4EFE5);
+    opacity: 0.35;
+  }
+
+  &:hover::after {
+    opacity: 0.65;
+  }
+
+  &.is-active::after {
+    background: var(--cream, #F4EFE5);
+    opacity: 1;
+  }
+}
+
+/* ── Responsive ── */
+@media (max-width: 767px) {
+  .dot-nav {
+    right: 12px;
+    gap: 10px;
+  }
+
+  .dot-nav__link {
+    padding: 6px 0;
+    padding-left: 12px;
+
+    &::after {
+      width: 16px;
+      height: 3px;
+    }
+
+    &.is-active::after {
+      width: 30px;
+    }
+  }
+}
+
+@media (max-width: 479px) {
+  .dot-nav {
+    display: none;
+  }
+}

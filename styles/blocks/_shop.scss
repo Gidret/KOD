@@ -1,0 +1,166 @@
+@use '../helpers';
+
+.shop__head {
+    display: flex;
+    align-items: center;
+    gap: clamp(19px, 2.6vw, 50px);
+    margin-bottom: clamp(20px, 2.45vw, 47px);
+
+    h2 {
+        font-size: clamp(3.5rem, 6.9vw, 8.3rem);
+        text-transform: uppercase;
+    }
+
+    p {
+        border-left: 1px solid var(--line);
+        padding-left: clamp(16px, 2.3vw, 44px);
+        font-size: clamp(.9rem, 1.4vw, 1.7rem);
+        line-height: 1.18;
+    }
+
+    strong {
+        display: block;
+        font-size: 1.17em;
+        font-family: var(--heading);
+        font-weight: 800;
+        margin-bottom: .22em;
+    }
+}
+
+.shop__grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1.25fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: clamp(12px, 1.55vw, 30px);
+    align-items: stretch;
+
+    figure {
+        min-width: 0;
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+    }
+
+    figcaption {
+        margin: .42em 0 0 .55em;
+        font-size: clamp(.88rem, 1.35vw, 1.6rem);
+    }
+}
+
+.shop__left {
+    grid-area: 1 / 1 / 3 / 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(20px, 3vw, 58px);
+}
+
+.shop__link {
+    align-self: flex-start;
+    margin-left: 8%;
+    font-size: clamp(.84rem, 1.4vw, 1.65rem);
+    white-space: nowrap;
+}
+
+.shop__grid .shop__portrait {
+    aspect-ratio: .69;
+    object-position: 55% 29%;
+    border-radius: 20% 10% 14% 0 / 15% 7% 11% 0;
+}
+
+.shop__tote {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: end;
+
+    img {
+        aspect-ratio: .69;
+        border-radius: 0 0 10% 0;
+        object-position: 50% 48%;
+    }
+}
+
+.shop__scarf {
+    grid-area: 1 / 3 / 2 / 4;
+}
+
+.shop__notebook {
+    grid-area: 1 / 4 / 2 / 5;
+}
+
+.shop__scarf img, .shop__notebook img {
+    aspect-ratio: .87;
+    border-radius: 11% 7% 8% 7% / 10% 6% 7% 6%;
+}
+
+.shop__notebook img {
+    object-position: 48% 45%;
+}
+
+.shop__pins {
+    grid-area: 2 / 3 / 3 / 5;
+    align-self: end;
+
+    img {
+        aspect-ratio: 3.65;
+        border-radius: clamp(13px, 2vw, 38px);
+    }
+}
+
+@include helpers.mobile {
+    .shop__head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+
+        p {
+            padding-left: 11px;
+        }
+    }
+
+    .shop__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto;
+        gap: 12px;
+    }
+
+    .shop__left {
+        grid-area: 1 / 1 / 2 / 2;
+        gap: 12px;
+    }
+
+    .shop__link {
+        font-size: .78rem;
+        align-self: center;
+        margin-left: 0;
+        padding-inline: .65em;
+        min-height: 42px;
+    }
+
+    .shop__tote {
+        grid-area: 1 / 2 / 2 / 3;
+    }
+
+    .shop__scarf {
+        grid-area: 2 / 1 / 3 / 2;
+    }
+
+    .shop__notebook {
+        grid-area: 2 / 2 / 3 / 3;
+    }
+
+    .shop__pins {
+        grid-area: 3 / 1 / 4 / 3;
+    }
+
+    .shop__grid figcaption {
+        margin-left: .2em;
+    }
+
+    .shop__wide-break {
+        display: none;
+    }
+}

@@ -1,0 +1,217 @@
+@use '../helpers';
+
+.events .section-head {
+    margin-bottom: clamp(20px, 2.4vw, 45px);
+    align-items: flex-end;
+}
+
+.events__title {
+    font-size: clamp(5rem, 9.5vw, 11.4rem);
+    text-transform: uppercase;
+}
+
+.events .text-link {
+    margin-bottom: .3em;
+    font-size: clamp(.9rem, 1.85vw, 2.1rem);
+}
+
+.events__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px clamp(6px, 1vw, 22px);
+    margin-bottom: clamp(25px, 3.1vw, 60px);
+
+    button {
+        padding: .62em clamp(13px, 2.35vw, 44px);
+        border-radius: 100px;
+        min-height: 42px;
+        text-transform: uppercase;
+        letter-spacing: .075em;
+        font-size: clamp(.76rem, 1.34vw, 1.6rem);
+        font-weight: 600;
+    }
+
+    button[aria-pressed="true"] {
+        background: var(--blue);
+        color: white;
+    }
+
+    button[aria-pressed="false"]:hover {
+        background: var(--sand);
+    }
+}
+
+.events__grid {
+    display: grid;
+    grid-template-columns: .94fr 1fr;
+    gap: clamp(22px, 2.35vw, 45px);
+
+    &.is-filtered {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    &.is-filtered .events__card {
+        width: min(100%, 810px);
+    }
+}
+
+.events__card {
+    display: grid;
+    grid-template-columns: 1.08fr .92fr;
+    align-items: center;
+    gap: clamp(15px, 2vw, 38px);
+    min-width: 0;
+    position: relative;
+}
+
+.events__card--featured {
+    grid-row: span 2;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+}
+
+.events__picture {
+    position: relative;
+    overflow: hidden;
+    border-radius: 23% 0 23% 0 / 28% 0 28% 0;
+    aspect-ratio: 1.29;
+    background: var(--sand);
+}
+
+.events__card[data-category="workshop"] .events__picture {
+    aspect-ratio: 1.06;
+}
+
+.events__card--featured .events__picture {
+    aspect-ratio: 1.32;
+    border-radius: 0 0 11% 0;
+    background: transparent;
+}
+
+.events__photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .35s;
+}
+
+.events__card--featured .events__photo {
+    object-position: center 42%;
+    clip-path: shape(from 0 100%, line to 0 58%, curve to 13% 39% with 0 49% / 4% 40%, curve to 27% 23% with 24% 38% / 25% 34%, curve to 45% 0 with 29% 9% / 36% 0, line to 100% 0, line to 100% 100%, close);
+}
+
+.events__decoration {
+    position: absolute;
+    z-index: 1;
+    width: 21%;
+    height: auto;
+    top: 7%;
+    left: 0;
+    transform: rotate(180deg);
+}
+
+.events__card:hover .events__photo {
+    transform: scale(1.025);
+}
+
+.events__meta {
+    color: #43241d;
+    font-size: clamp(.71rem, 1.15vw, 1.38rem);
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: .75em;
+
+    span {
+        padding-inline: .42em;
+    }
+}
+
+.events__copy h3 {
+    font-size: clamp(1.55rem, 2.8vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: -.025em;
+}
+
+.events__copy h3 button {
+    text-align: left;
+    text-transform: inherit;
+    letter-spacing: inherit;
+}
+
+.events__copy h3 button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.events__copy h3 button:focus-visible::after {
+    outline: 2px solid var(--blue);
+    outline-offset: 4px;
+}
+
+.events__copy h3 .icon {
+    display: block;
+    color: var(--burgundy);
+    width: .84em;
+    height: .84em;
+    margin: .55em .1em 0 auto;
+}
+
+.events__card--featured h3 button {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    width: 86%;
+    gap: .55em;
+}
+
+.events__card--featured h3 button .icon {
+    margin-bottom: .1em;
+}
+
+.events__empty {
+    border-block: 1px solid var(--line);
+    padding: 1.5em 0;
+    font-size: clamp(1rem, 1.5vw, 1.5rem);
+}
+
+@include helpers.mobile {
+    .events .section-head {
+        align-items: flex-start;
+    }
+
+    .events__title {
+        font-size: clamp(3.7rem, 12vw, 6rem);
+    }
+
+    .events__filters {
+        gap: 4px;
+
+        button {
+            padding-inline: 11px;
+            min-height: 44px;
+        }
+    }
+
+    .events__grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 23px;
+    }
+
+    .events__card--featured {
+        grid-row: auto;
+        gap: 12px;
+    }
+
+    .events__copy h3 {
+        font-size: clamp(1.35rem, 5.3vw, 2.2rem);
+    }
+
+    .events__copy h3 .icon {
+        margin-top: .35em;
+    }
+}

@@ -1,0 +1,17 @@
+@use 'normalize';
+@use 'global';
+@use 'variables';
+@use 'utils';
+
+@use 'blocks/header';
+@use 'blocks/icon';
+@use 'blocks/hero';
+@use 'blocks/about';
+@use 'blocks/events';
+@use 'blocks/directions';
+@use 'blocks/space';
+@use 'blocks/shop';
+@use 'blocks/visit';
+@use 'blocks/footer';
+@use 'blocks/info-dialog';
+@use 'blocks/dot-navigation';

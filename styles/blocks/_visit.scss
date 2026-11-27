@@ -1,0 +1,212 @@
+@use '../helpers';
+
+.visit__grid {
+    display: grid;
+    grid-template-columns: 1.02fr 1.98fr;
+    gap: clamp(20px, 3vw, 57px);
+}
+
+.visit__info {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.visit__hours, .visit__address {
+    padding: clamp(14px, 1.45vw, 28px) 0 clamp(21px, 2.5vw, 48px);
+    border-bottom: 1px solid var(--line);
+}
+
+.visit__address {
+    padding-top: clamp(20px, 2.45vw, 47px);
+}
+
+.visit
+__info h3 {
+    margin-bottom: .55em;
+    color: var(--burgundy);
+    font-family: var(--body);
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: clamp(.86rem, 1.43vw, 1.7rem);
+    letter-spacing: .05em;
+}
+
+.visit__hours p {
+    font-size: clamp(1.2rem, 1.75vw, 2.05rem);
+}
+
+.visit__hours .visit__time {
+    font: 800 clamp(2.35rem, 3.85vw, 4.7rem)/1.13 var(--heading);
+    letter-spacing: -.048em;
+    margin-bottom: .18em;
+    white-space: nowrap;
+}
+
+.visit__address address {
+    font-size: clamp(.96rem, 1.45vw, 1.75rem);
+    line-height: 1.65;
+}
+
+.visit__address strong {
+    font-family: var(--heading);
+    font-size: 1.07em;
+    font-weight: 800;
+}
+
+.visit__info details {
+    border-bottom: 1px solid var(--line);
+}
+
+.visit__info details p {
+    padding: 0 1.5em 1.2em 0;
+    max-width: 49ch;
+}
+
+.visit__info summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .95em 0;
+    gap: .45em;
+    font-size: clamp(1.05rem, 1.85vw, 2.2rem);
+    list-style: none;
+}
+
+.visit__info summary::-webkit-details-marker {
+    display: none;
+}
+
+.visit__info summary::after {
+    content: "";
+    flex: none;
+    width: 1em;
+    height: 1em;
+    margin-right: .38em;
+    background:
+      linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+    transition: transform 0.3s ease;
+}
+
+.visit__info details[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.visit__info summary:hover {
+    color: var(--burgundy);
+}
+
+.visit__ticket {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5em;
+    margin-top: clamp(21px, 3.6vw, 69px);
+    padding: .72em 1.05em;
+    border-radius: clamp(17px, 2vw, 39px);
+    background: var(--wine);
+    color: var(--cream);
+    font: 800 clamp(1.35rem, 2.48vw, 3rem)/1.3 var(--heading);
+
+    &:hover {
+        background: var(--burgundy);
+    }
+}
+
+.visit__media {
+    display: grid;
+    gap: clamp(12px, 1.45vw, 28px);
+    align-content: start;
+}
+
+.visit__building, .visit__map {
+    width: 100%;
+    overflow: hidden;
+    border-radius: clamp(21px, 3.6vw, 68px);
+}
+
+.visit__building {
+    height: auto;
+    aspect-ratio: 1.97;
+    object-fit: cover;
+    object-position: 50% 43%;
+}
+
+.visit__map {
+    position: relative;
+    display: block;
+    aspect-ratio: 2.95;
+    background: var(--sand);
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: .87;
+    }
+}
+
+.visit__map-marker {
+    position: absolute;
+    top: 31%;
+    left: 48%;
+    width: 7%;
+    min-width: 29px;
+
+    svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        fill: var(--burgundy);
+    }
+
+    circle {
+        fill: #dfd1c2;
+    }
+}
+
+.visit__map-label {
+    position: absolute;
+    display: grid;
+    left: 56%;
+    top: 16%;
+    padding: .52em .85em;
+    border-radius: .9em;
+    box-shadow: 0 6px 18px #42231628;
+    background: var(--paper);
+    font-size: clamp(.75rem, 1.18vw, 1.5rem);
+
+    strong {
+        font: 800 1.48em var(--heading);
+    }
+
+    span {
+        white-space: nowrap;
+    }
+}
+
+.visit__map:hover .visit__map-label {
+    color: var(--burgundy);
+}
+
+@include helpers.mobile {
+    .visit__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .visit__info {
+        min-width: 0;
+    }
+
+    .visit__map-label {
+        left: auto;
+        right: 7%;
+    }
+}
+
+@include helpers.mobile-small {
+    .visit__map {
+        aspect-ratio: 2.55;
+    }
+}

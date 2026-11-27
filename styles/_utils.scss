@@ -1,0 +1,108 @@
+@use 'helpers';
+
+.shell {
+    width: min(100% - 2 * var(--gutter), 1800px);
+    margin-inline: auto;
+}
+
+.section {
+    padding-block: clamp(54px, 4.8vw, 94px);
+    scroll-margin-top: 16px;
+}
+
+.section-title {
+    font-size: clamp(3.4rem, 6.15vw, 7.5rem);
+    font-weight: 800;
+    line-height: .93;
+    letter-spacing: -.057em;
+}
+
+.section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: clamp(27px, 4vw, 78px);
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(14px, 1.7vw, 34px);
+    border-bottom: 2px solid currentColor;
+    padding-bottom: .5em;
+    color: var(--burgundy);
+    font-size: clamp(.88rem, 1.58vw, 1.95rem);
+    font-weight: 600;
+    letter-spacing: .015em;
+    line-height: 1.1;
+    text-transform: uppercase;
+
+    .icon {
+        width: 1.42em;
+        height: 1.42em;
+        transition: transform .2s;
+    }
+}
+
+.text-link:hover .icon, .dark-link:hover .icon, .visit__ticket:hover .icon {
+    transform: translate(3px, -3px);
+}
+
+.dark-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25em;
+    width: fit-content;
+    background: #201c17;
+    padding: .65em 1.4em;
+    color: var(--cream);
+    transition: background-color .2s;
+}
+
+.dark-link .icon, .visit__ticket .icon {
+    transition: transform .2s;
+}
+
+.dark-link:hover {
+    background: var(--burgundy);
+}
+
+.flower {
+    width: clamp(44px, 4.4vw, 84px);
+    height: auto;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@include helpers.mobile {
+    .section {
+        padding-block: 46px;
+    }
+
+    .section-title {
+        font-size: clamp(2.15rem, 8.7vw, 4rem);
+    }
+
+    .section-head {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 25px;
+    }
+
+    .text-link {
+        padding-bottom: .4em;
+        min-height: 30px;
+        gap: 13px;
+    }
+}

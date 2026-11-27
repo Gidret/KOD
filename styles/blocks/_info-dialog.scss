@@ -1,0 +1,57 @@
+.info-dialog {
+    position: fixed;
+    width: min(90vw, 525px);
+    max-height: 85vh;
+    padding: 36px;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+
+    &::backdrop {
+        background: #211119a6;
+    }
+
+    h2 {
+        max-width: calc(100% - 25px);
+        font-size: clamp(1.65rem, 4vw, 2.65rem);
+        line-height: 1.04;
+        letter-spacing: -.044em;
+    }
+
+    p {
+        margin: 1.05em 0 1.35em;
+    }
+
+    .text-link {
+        font-size: .88rem;
+    }
+}
+
+.info-dialog__close {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+}
+
+.info-dialog__close::before, .info-dialog__close::after {
+    content: "";
+    position: absolute;
+    top: 21px;
+    left: 11px;
+    width: 22px;
+    height: 2px;
+    background: currentColor;
+    transform: rotate(45deg);
+}
+
+.info-dialog__close::after {
+    transform: rotate(-45deg);
+}
+
+.info-dialog__close:hover {
+    background: var(--sand);
+}
