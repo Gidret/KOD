@@ -1561,6 +1561,7 @@ body::before {
 }
 
 .visit__info details p {
+  font-size: clamp(0.96rem, 0.9vw, 1.45rem);
   padding: 0 1.5em 1.2em 0;
   max-width: 49ch;
 }
